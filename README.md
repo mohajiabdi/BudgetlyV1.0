@@ -1,6 +1,7 @@
 # BudgetlyV1.0
 
 # Budgetly — App Documentation
+
 ## 1) Overview
 
 Budgetly is a personal finance tracker built with Flutter and Firebase.
@@ -18,6 +19,7 @@ The app stores everything per-user in Firestore under:
 users/{uid}/books/{bookId}/...
 
 ## 2) Tech Stack
+
 Frontend
 
 Flutter
@@ -37,24 +39,24 @@ Cloud Firestore (data storage)
 Example structure based on what you’re using:
 
 lib/
-  core/
-    constants/
-      app_colors.dart
-    widgets/
-      gradient_header.dart
-      app_drawer.dart
-  features/
-    books/
-      models/
-        book_model.dart
-      providers/
-        books_provider.dart
-      view/
-        personal_ledger_view.dart
-        debt_book_view.dart
-        fee_book_view.dart
-        recurring_book_view.dart
-      book_detail_screen.dart
+core/
+constants/
+app_colors.dart
+widgets/
+gradient_header.dart
+app_drawer.dart
+features/
+books/
+models/
+book_model.dart
+providers/
+books_provider.dart
+view/
+personal_ledger_view.dart
+debt_book_view.dart
+fee_book_view.dart
+recurring_book_view.dart
+book_detail_screen.dart
 
     ledgers/
       models/
@@ -71,6 +73,7 @@ lib/
         payment_model.dart        (if you have)
 
 ## 4) Core Concepts
+
 4.1 Books
 
 A Book is like an account/project/category (personal, debt, fee, recurring).
@@ -104,6 +107,7 @@ Each entry stores monthKey like "YYYY-MM" derived from entryDate.
 This is the key for filtering history by month.
 
 ## 5) Firestore Data Model (Schema)
+
 5.1 Users
 
 Path
@@ -112,9 +116,9 @@ users/{uid}
 You can store profile fields here (optional):
 
 {
-  "name": "Mohamed",
-  "email": "mohamed@example.com",
-  "createdAt": "timestamp"
+"name": "Mohamed",
+"email": "mohamed@example.com",
+"createdAt": "timestamp"
 }
 
 5.2 Books
@@ -125,14 +129,14 @@ users/{uid}/books/{bookId}
 Example:
 
 {
-  "name": "My Personal Book",
-  "type": "personal",
-  "currency": "USD",
-  "balance": 120.50,
-  "isRecurring": false,
-  "totalIncome": 0,          // optional for recurring optimization
-  "createdAt": "timestamp",
-  "updatedAt": "timestamp"
+"name": "My Personal Book",
+"type": "personal",
+"currency": "USD",
+"balance": 120.50,
+"isRecurring": false,
+"totalIncome": 0, // optional for recurring optimization
+"createdAt": "timestamp",
+"updatedAt": "timestamp"
 }
 
 5.3 Ledger Entries
@@ -143,15 +147,15 @@ users/{uid}/books/{bookId}/entries/{entryId}
 Example:
 
 {
-  "title": "Lunch",
-  "note": "With friends",
-  "category": "Food",
-  "entryType": "out",
-  "amount": 5.00,
-  "entryDate": "timestamp",
-  "monthKey": "2026-01",
-  "createdAt": "timestamp",
-  "updatedAt": "timestamp"
+"title": "Lunch",
+"note": "With friends",
+"category": "Food",
+"entryType": "out",
+"amount": 5.00,
+"entryDate": "timestamp",
+"monthKey": "2026-01",
+"createdAt": "timestamp",
+"updatedAt": "timestamp"
 }
 
 5.4 Recurring Members (if used)
@@ -162,10 +166,10 @@ users/{uid}/books/{bookId}/members/{memberId}
 Example:
 
 {
-  "name": "Student A",
-  "phone": "25261...",
-  "createdAt": "timestamp",
-  "updatedAt": "timestamp"
+"name": "Student A",
+"phone": "25261...",
+"createdAt": "timestamp",
+"updatedAt": "timestamp"
 }
 
 5.5 Recurring Payments (if used)
@@ -176,15 +180,15 @@ users/{uid}/books/{bookId}/payments/{paymentId}
 Example:
 
 {
-  "memberId": "abc",
-  "memberName": "Student A",
-  "monthKey": "2026-01",
-  "dueAmount": 10,
-  "amount": 10,
-  "status": "PAID",
-  "paidAt": "timestamp|null",
-  "createdAt": "timestamp",
-  "updatedAt": "timestamp"
+"memberId": "abc",
+"memberName": "Student A",
+"monthKey": "2026-01",
+"dueAmount": 10,
+"amount": 10,
+"status": "PAID",
+"paidAt": "timestamp|null",
+"createdAt": "timestamp",
+"updatedAt": "timestamp"
 }
 
 ## 6) Firestore Rules (Complete)
@@ -194,7 +198,7 @@ Here is a complete ruleset for everything you’ve shown:
 
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
+match /databases/{database}/documents {
 
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
@@ -221,13 +225,14 @@ service cloud.firestore {
         }
       }
     }
-  }
-}
 
+}
+}
 
 This covers books, entries, members, payments for all book types.
 
 ## 7) How Balance Updates Work (Important)
+
 7.1 Personal / Debt / Fee books (LedgerProvider)
 
 When you add an entry:
@@ -250,6 +255,7 @@ books/{bookId}.totalIncome
 Then UI listens to the book document for fast updates.
 
 ## 8) UI Screens
+
 8.1 BookDetailScreen
 
 Shows one header (GradientHeader)
@@ -297,6 +303,7 @@ Uses “PAID / UNPAID”
 Monthly net change = paid - unpaid
 
 ## 9) Setup Guide
+
 9.1 Requirements
 
 Flutter installed
@@ -323,6 +330,7 @@ flutter pub get
 flutter run
 
 ## 10) Common Problems & Fixes
+
 Problem A: Entries show for a millisecond then disappear
 
 Causes
@@ -354,11 +362,11 @@ Fix
 Wrap app with providers in main:
 
 MultiProvider(
-  providers: [
-    ChangeNotifierProvider(create: (_) => LedgerProvider()),
-    ChangeNotifierProvider(create: (_) => BooksProvider()),
-  ],
-  child: MyApp(),
+providers: [
+ChangeNotifierProvider(create: (_) => LedgerProvider()),
+ChangeNotifierProvider(create: (_) => BooksProvider()),
+],
+child: MyApp(),
 );
 
 Problem C: Other months not showing

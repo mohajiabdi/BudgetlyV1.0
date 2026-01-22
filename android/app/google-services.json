@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "565727001882",
+    "project_id": "budgetly-1e0b3",
+    "storage_bucket": "budgetly-1e0b3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:565727001882:android:e76a87c412babef36e00a3",
+        "android_client_info": {
+          "package_name": "com.example.budgetly"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7WSpkJQkxWm1RkXuPyNWjwRui4M2OXdI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
