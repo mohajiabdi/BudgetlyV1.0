@@ -227,7 +227,7 @@ service cloud.firestore {
 
 This covers books, entries, members, payments for all book types.
 
-7) How Balance Updates Work (Important)
+## 7) How Balance Updates Work (Important)
 7.1 Personal / Debt / Fee books (LedgerProvider)
 
 When you add an entry:
@@ -249,7 +249,7 @@ books/{bookId}.totalIncome
 
 Then UI listens to the book document for fast updates.
 
-8) UI Screens
+## 8) UI Screens
 8.1 BookDetailScreen
 
 Shows one header (GradientHeader)
@@ -296,7 +296,7 @@ Uses “PAID / UNPAID”
 
 Monthly net change = paid - unpaid
 
-9) Setup Guide
+## 9) Setup Guide
 9.1 Requirements
 
 Flutter installed
@@ -322,7 +322,7 @@ android/app/google-services.json
 flutter pub get
 flutter run
 
-10) Common Problems & Fixes
+## 10) Common Problems & Fixes
 Problem A: Entries show for a millisecond then disappear
 
 Causes
@@ -375,7 +375,7 @@ Always generate monthKey with padLeft:
 final mm = d.month.toString().padLeft(2, '0');
 final monthKey = "${d.year}-$mm";
 
-11) Recommended Improvements (Next)
+## 11) Recommended Improvements (Next)
 
 ✅ Add updateEntry() in LedgerProvider (edit mode)
 
@@ -387,7 +387,7 @@ final monthKey = "${d.year}-$mm";
 
 ✅ Add backup/restore
 
-12) Versioning & Releases
+## 12) Versioning & Releases
 
 Recommended version format:
 
@@ -397,7 +397,7 @@ Recommended version format:
 
 1.2.0 analytics + export
 
-13) Credits
+## 13) Credits
 
 Built with Flutter & Firebase
 
